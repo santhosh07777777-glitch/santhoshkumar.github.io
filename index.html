@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Credit Based GPA Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    h3 {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h3>Credit Based GPA Calculator</h3>
+
+  <!-- Course 1 -->
+  <input type="number" step="0.1" placeholder="Grade Point (Course 1)">
+  <input type="number" placeholder="Credits (Course 1)">
+
+  <!-- Course 2 -->
+  <input type="number" step="0.1" placeholder="Grade Point (Course 2)">
+  <input type="number" placeholder="Credits (Course 2)">
+
+  <!-- Course 3 -->
+  <input type="number" step="0.1" placeholder="Grade Point (Course 3)">
+  <input type="number" placeholder="Credits (Course 3)">
+
+  <button onclick="calculateGPA()">Calculate GPA</button>
+
+  <h3 id="result"></h3>
+</div>
+
+<script>
+function calculateGPA() {
+  let inputs = document.getElementsByTagName("input");
+  let totalPoints = 0;
+  let totalCredits = 0;
+
+  for (let i = 0; i < inputs.length; i += 2) {
+    let grade = parseFloat(inputs[i].value);
+    let credit = parseFloat(inputs[i + 1].value);
+
+    if (!isNaN(grade) && !isNaN(credit)) {
+      totalPoints += grade * credit;
+      totalCredits += credit;
+    }
+  }
+
+  if (totalCredits > 0) {
+    let gpa = (totalPoints / totalCredits).toFixed(2);
+    document.getElementById("result").innerText =
+      "Your GPA is: " + gpa;
+  } else {
+    document.getElementById("result").innerText =
+      "Please enter grade points and credits";
+  }
+}
+</script>
+
+</body>
+</html>
