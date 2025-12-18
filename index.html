@@ -1,74 +1,112 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Credit Based GPA Calculator</title>
+  <title>GPA Calculator</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #f4f6f8;
+      background: #eef2f5;
       padding: 20px;
     }
-    .box {
+    .container {
+      max-width: 450px;
+      margin: auto;
       background: white;
       padding: 20px;
-      max-width: 400px;
-      margin: auto;
-      border-radius: 8px;
+      border-radius: 10px;
       box-shadow: 0 0 10px rgba(0,0,0,0.1);
     }
-    input {
+    h3 {
+      text-align: center;
+    }
+    table {
       width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
       padding: 8px;
-      margin: 5px 0;
+      text-align: center;
+    }
+    th {
+      background: #007bff;
+      color: white;
+    }
+    input {
+      width: 90%;
+      padding: 6px;
+      text-align: center;
     }
     button {
       width: 100%;
       padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
       background: #007bff;
       color: white;
-      border: none;
-      cursor: pointer;
+      font-size: 15px;
     }
-    h3 {
+    .add {
+      background: #28a745;
+    }
+    .footer {
       text-align: center;
+      font-size: 12px;
+      color: gray;
+      margin-top: 15px;
     }
   </style>
 </head>
 <body>
 
-<div class="box">
+<div class="container">
   <h3>Credit Based GPA Calculator</h3>
 
-  <!-- Course 1 -->
-  <input type="number" step="0.1" placeholder="Grade Point (Course 1)">
-  <input type="number" placeholder="Credits (Course 1)">
+  <table id="courseTable">
+    <tr>
+      <th>Credits</th>
+      <th>Grade Point</th>
+    </tr>
+    <tr>
+      <td><input type="number" placeholder="Credits"></td>
+      <td><input type="number" step="0.1" placeholder="Grade"></td>
+    </tr>
+  </table>
 
-  <!-- Course 2 -->
-  <input type="number" step="0.1" placeholder="Grade Point (Course 2)">
-  <input type="number" placeholder="Credits (Course 2)">
-
-  <!-- Course 3 -->
-  <input type="number" step="0.1" placeholder="Grade Point (Course 3)">
-  <input type="number" placeholder="Credits (Course 3)">
-
+  <button class="add" onclick="addRow()">➕ Add Course</button>
   <button onclick="calculateGPA()">Calculate GPA</button>
 
   <h3 id="result"></h3>
+
+  <div class="footer">
+    @santhoshKumar
+  </div>
 </div>
 
 <script>
+function addRow() {
+  let table = document.getElementById("courseTable");
+  let row = table.insertRow();
+  row.innerHTML = `
+    <td><input type="number" placeholder="Credits"></td>
+    <td><input type="number" step="0.1" placeholder="Grade"></td>
+  `;
+}
+
 function calculateGPA() {
-  let inputs = document.getElementsByTagName("input");
+  let table = document.getElementById("courseTable");
   let totalPoints = 0;
   let totalCredits = 0;
 
-  for (let i = 0; i < inputs.length; i += 2) {
-    let grade = parseFloat(inputs[i].value);
-    let credit = parseFloat(inputs[i + 1].value);
+  for (let i = 1; i < table.rows.length; i++) {
+    let credits = parseFloat(table.rows[i].cells[0].children[0].value);
+    let grade = parseFloat(table.rows[i].cells[1].children[0].value);
 
-    if (!isNaN(grade) && !isNaN(credit)) {
-      totalPoints += grade * credit;
-      totalCredits += credit;
+    if (!isNaN(credits) && !isNaN(grade)) {
+      totalPoints += credits * grade;
+      totalCredits += credits;
     }
   }
 
@@ -78,7 +116,7 @@ function calculateGPA() {
       "Your GPA is: " + gpa;
   } else {
     document.getElementById("result").innerText =
-      "Please enter grade points and credits";
+      "Please enter valid credits and grades";
   }
 }
 </script>
